@@ -175,13 +175,12 @@ function bicara(teks){
   }catch(e){}
 }
 document.addEventListener('click', function(e){
-  var b = e.target.closest('button, .huruf, .card, [onclick]');
-  if(b){
-    var teks = b.innerText || b.textContent || 'A';
-    teks = teks.trim().split('\n')[0];
-    if(teks) bicara(teks);
-  }
+  var teks = (e.target.innerText || '').trim();
+  if(!teks) teks = (e.target.closest('div')?.innerText || '').trim();
+  teks = teks.split('\n')[0].trim();
+  if(teks && teks.length < 30) bicara(teks);
 });
+  
   </script>
 </body>
 </html>
