@@ -1,226 +1,69 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Petualangan di Negeri Huruf Kapital</title>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petualangan Huruf Kapital</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:'Trebuchet MS',sans-serif;background:#fff3f8;color:#55445c}
-header{text-align:center;background:#ffd9e8;padding:25px 15px;border-radius:0 0 30px 30px}
-h1{color:#a64d79;margin:8px}
-header p{margin:8px}
-nav{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:15px}
-button{border:0;border-radius:15px;padding:12px 17px;background:#b9ddfa;color:#394c70;font-weight:bold;cursor:pointer}
-button:hover{transform:scale(1.04)}
-.active{background:#f5a9c9}
-main{max-width:850px;margin:15px auto;padding:15px}
-.page{display:none;background:white;border-radius:25px;padding:25px;box-shadow:0 5px 18px #e8cbd9;text-align:center}
-.page.show{display:block}
-h2{color:#bd6d9b}
-.emoji{font-size:65px;margin:12px}
-.letters{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0}
-.letter{background:#fff0b9;border-radius:15px;padding:15px;font-size:25px;font-weight:bold}
-.example{background:#e9f5ff;padding:15px;border-radius:15px;margin:12px}
-.question{background:#fff0f6;padding:18px;border-radius:18px;margin:15px 0}
-.options{display:grid;gap:10px}
-.options button{background:#e4f4d7}
-#feedback{font-weight:bold;margin:15px}
-footer{text-align:center;padding:20px;color:#997c94}
-</style>
-</head>
+body{font-family:Arial,sans-serif;background:#fff0f5;margin:0;text-align:center}
+header{background:#ff69b4;color:white;padding:20px}
+nav button{background:white;border:none;padding:10px 14px;margin:4px;border-radius:20px;font-weight:bold;cursor:pointer}
+nav button.active{background:#ff1493;color:white}
+.container{max-width:700px;margin:20px auto;padding:15px}
+.page{display:none}.page.show{display:block}
+.card{background:white;padding:20px;border-radius:15px;box-shadow:0 2px 8px #ddd;margin:10px}
+.big{font-size:42px;background:#ffe4e1;padding:15px;border-radius:15px}
+button.aksi{background:#ff1493;color:white;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;cursor:pointer;margin:5px}
+.opsi{display:block;width:100%;padding:12px;margin:6px;border:2px solid #ff69b4;border-radius:12px;background:white;cursor:pointer;font-size:16px}
+</style></head>
 <body>
-
-<header>
-<div class="emoji">📚🌈✏️</div>
-<h1>Petualangan di Negeri Huruf Kapital</h1>
-<p>Media Pembelajaran Bahasa Indonesia Kelas 1 SD</p>
-<p>Belajar huruf kapital jadi menyenangkan!</p>
-</header>
-
+<header><h1>🌸 Petualangan di Negeri Huruf Kapital 🌸</h1>
+<p>Belajar huruf kapital sambil bermain!</p>
 <nav>
-<button class="active" onclick="showPage('home',this)">🏠 Beranda</button>
-<button onclick="showPage('materi',this)">📖 Materi</button>
-<button onclick="showPage('contoh',this)">💡 Contoh</button>
-<button onclick="showPage('kuis',this)">🎮 Kuis</button>
-</nav>
-
-<main>
-<section id="home" class="page show">
-<div class="emoji">👩‍🏫👧🏻👦🏻</div>
-<h2>Halo, Teman-Teman!</h2>
-<p>Selamat datang di Negeri Huruf Kapital!</p>
-<p>Di sini kita akan belajar mengenal huruf kapital dan cara menggunakannya dalam kalimat.</p>
-<p>Siap untuk berpetualang?</p>
-<button onclick="showPage('materi',document.querySelectorAll('nav button')[1])">Ayo Mulai! 🚀</button>
-</section>
-
-<section id="materi" class="page">
-<h2>📖 Mengenal Huruf Kapital</h2>
-<p>Huruf kapital adalah huruf besar yang digunakan dalam tulisan.</p>
-<h3>Yuk, kenali huruf A sampai Z!</h3>
-<div class="letters" id="letters"></div>
-<div class="example">
-<strong>Ingat, ya!</strong>
-<p>Huruf kapital bentuknya lebih besar daripada huruf kecil.</p>
+<button class="active" onclick="showPage('home',this)">Beranda</button>
+<button onclick="showPage('materi',this)">Materi</button>
+<button onclick="showPage('contoh',this)">Contoh</button>
+<button onclick="showPage('kuis',this)">Kuis</button>
+</nav></header>
+<div class="container">
+<section id="home" class="page show"><div class="card"><h2>Selamat Datang!</h2><p>Yuk belajar huruf kapital!</p><button class="aksi" onclick="showPage('materi',document.querySelectorAll('nav button')[1])">Ayo Mulai!</button></div></section>
+<section id="materi" class="page"><div class="card"><h2>Materi</h2><p>Huruf kapital dipakai di <b>awal kalimat</b>, <b>nama orang</b>, dan <b>nama tempat</b>.</p><p>Contoh: <b>S</b>aya pergi ke <b>J</b>akarta.</p><div class="big" id="letters"></div><button class="aksi" onclick="showPage('contoh',document.querySelectorAll('nav button')[2])">Lanjut ke Contoh ➡</button></div></section>
+<section id="contoh" class="page"><div class="card"><h2>Contoh</h2><p>❌ ani pergi ke jakarta</p><p>✅ <b>Ani</b> pergi ke <b>Jakarta</b></p><p>❌ saya suka apel</p><p>✅ <b>Saya</b> suka apel</p><button class="aksi" onclick="showPage('kuis',document.querySelectorAll('nav button')[3])">Lanjut ke Kuis ➡</button></div></section>
+<section id="kuis" class="page"><div class="card"><h2>Kuis Seru!</h2><div id="quizArea"></div><p id="feedback"></p></div></section>
 </div>
-</section>
-
-<section id="contoh" class="page">
-<h2>💡 Kapan Huruf Kapital Digunakan?</h2>
-<div class="example">
-<div class="emoji">1️⃣</div>
-<h3>Di awal kalimat</h3>
-<p><b>S</b>aya suka membaca buku.</p>
-</div>
-<div class="example">
-<div class="emoji">2️⃣</div>
-<h3>Untuk nama orang</h3>
-<p>Nama saya <b>A</b>ni.</p>
-</div>
-<div class="example">
-<div class="emoji">3️⃣</div>
-<h3>Untuk nama tempat</h3>
-<p>Saya tinggal di <b>B</b>andung.</p>
-</div>
-<p>Hebat! Sekarang kamu sudah tahu kegunaan huruf kapital!</p>
-</section>
-
-<section id="kuis" class="page">
-<h2>🎮 Kuis Huruf Kapital</h2>
-<p>Jawablah pertanyaan berikut dengan benar!</p>
-<div id="quizArea"></div>
-<p id="feedback"></p>
-<p id="score"></p>
-<button onclick="restartQuiz()">🔄 Ulangi Kuis</button>
-</section>
-</main>
-
-<footer>🌸 Semangat Belajar! 🌸<br>Media Pembelajaran Bahasa Indonesia Kelas 1 SD</footer>
-
 <script>
 const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-document.getElementById("letters").innerHTML=alphabet.split("").map((l,i)=>
-`<div class="letter">${l}<br><small style="font-size:13px">${l.toLowerCase()}</small></div>`
-).join("");
-
+document.getElementById("letters").innerHTML=alphabet.split("").join(" ");
 function showPage(id,btn){
-document.querySelectorAll(".page").forEach(p=>{p.style.display="none";});
+document.querySelectorAll(".page").forEach(function(p){p.style.display="none";p.classList.remove("show");});
 var el=document.getElementById(id);
-if(el){el.style.display="block";}
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(el){el.style.display="block";el.classList.add("show");}
+document.querySelectorAll("nav button").forEach(function(b){b.classList.remove("active");});
 if(btn){btn.classList.add("active");}
 window.scrollTo(0,0);
 }
-
+function bicara(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="id-ID";speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const questions=[
-{q:"Huruf kapital digunakan di ... kalimat.",a:["awal","tengah","akhir"],c:0},
-{q:"Penulisan nama orang yang benar adalah ...",a:["ani","Ani","ANI"],c:1},
-{q:"Manakah penulisan yang benar?",a:["saya pergi ke sekolah.","Saya pergi ke sekolah.","saya Pergi ke sekolah."],c:1},
-{q:"Huruf kapital dari huruf b adalah ...",a:["d","B","p"],c:1},
-{q:"Penulisan nama tempat yang benar adalah ...",a:["jakarta","JAKARTA","Jakarta"],c:2}
+{q:"Huruf kapital dipakai di ... kalimat.",a:["awal","tengah","akhir"],c:0},
+{q:"Penulisan nama orang yang benar?",a:["ani","Ani","ANI"],c:1},
+{q:"Penulisan yang benar?",a:["saya pergi.","Saya pergi.","saya Pergi."],c:1},
+{q:"Huruf kapital dari b adalah?",a:["d","B","p"],c:1},
+{q:"Penulisan nama tempat yang benar?",a:["jakarta","JAKARTA","Jakarta"],c:2}
 ];
-
-let current=0,points=0,answered=false;
-
-function renderQuiz(){
-answered=false;
+let current=0,score=0;
+function tampilkanSoal(){
+if(current>=questions.length){document.getElementById("quizArea").innerHTML="<h3>Selesai! Nilai kamu: "+score+" / "+questions.length+" 🎉</h3><button class='aksi' onclick='ulangi()'>Ulangi Kuis</button>";return;}
 let q=questions[current];
-document.getElementById("quizArea").innerHTML=`
-<div class="question">
-<h3>Pertanyaan ${current+1} dari ${questions.length}</h3>
-<p>${q.q}</p>
-<div class="options">
-${q.a.map((a,i)=>`<button onclick="answer(${i})">${a}</button>`).join("")}
-</div></div>`;
-document.getElementById("feedback").innerText="";
-document.getElementById("score").innerText="";
-}
-
-function answer(i){
-if(answered)return;
-answered=true;
-if(i===questions[current].c){
-points++;
-document.getElementById("feedback").innerText="🌟 HEBAT SEKALI! Jawabanmu benar!";
-  bicara('Hebat sekali! Jawabanmu benar! Kamu hebat!');
-}else{
-  
-document.getElementById("feedback").innerText="💗 Ayo belajar lagi! Belum tepat.";
-  bicara('Yah belum tepat, ayo belajar lagi, kamu pasti bisa!');
-document.getElementById("score").innerText="Skor sementara: "+(points*20);
-setTimeout(()=>{
-current++;
-if(current<questions.length){
-renderQuiz();
-}else{
-document.getElementById("quizArea").innerHTML=
-`<div class="emoji">🏆🎉</div><h3>Kuis Selesai!</h3><p>Kamu mendapatkan skor ${points*20} dari 100.</p><p>${points===5?"Luar biasa! Kamu hebat!":"Tetap semangat belajar, ya!"}</p>`;
+let h="<h3>Pertanyaan "+(current+1)+"</h3><p>"+q.q+"</p>";
+q.a.forEach(function(opt,i){h+="<button class='opsi' onclick='jawab("+i+")'>"+opt+"</button>";});
+document.getElementById("quizArea").innerHTML=h;
 document.getElementById("feedback").innerText="";
 }
-},1300);
+function jawab(i){
+if(i===questions[current].c){score++;document.getElementById("feedback").innerText="🎉 HEBAT SEKALI!";bicara("Hebat sekali!");}else{document.getElementById("feedback").innerText="Yuk coba lagi, semangat!";bicara("Yuk coba lagi");}
+current++;setTimeout(tampilkanSoal,1000);
 }
-
-function restartQuiz(){
-current=0;
-points=0;
-renderQuiz();
-}
-renderQuiz();
-</script>
-<script>
-function bicara(teks){
-  if(!teks) return;
-  try{
-    var u = new SpeechSynthesisUtterance(teks);
-    u.lang = 'id-ID';
-    u.rate = 0.95;
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
-  }catch(e){}
-}
-// 1. SUARA PEMBUKA - pas pertama kali klik apa aja, langsung ngomong
-var sudahBuka = false;
-document.addEventListener('click', function(){
-  if(!sudahBuka){
-    sudahBuka = true;
-    bicara('Selamat datang di Petualangan Huruf Kapital! Yuk belajar huruf kapital dengan seru!');
-  }
-}, {once:false});
-// 2. SUARA HURUF - cuma kalo pencet huruf / jawaban
-document.addEventListener('click', function(e){
-  if(e.target.closest('h1,h2,h3,header')) return;
-  var b = e.target.closest('button, .huruf, .card, .jawaban, .opsi');
-  if(b){
-    var t = (b.innerText||'').trim().split('\n')[0];
-    if(t && t.length < 30) bicara(t);
-  }
+function ulangi(){current=0;score=0;tampilkanSoal();}
+tampilkanSoal();
+document.addEventListener("click",function(e){
+let b=e.target.closest("button");
+if(b&&b.innerText){bicara(b.innerText);}
 });
-// 3. SUARA MATERI & KUIS - kalo ada tulisan baru muncul, langsung dibacain
-var terakhir = '';
-var obs = new MutationObserver(function(){
-  var teks = document.body.innerText || '';
-  // Cari kalimat penting yang baru muncul
-  if(teks.includes('Hebat Sekali') && terakhir !== 'hebat'){
-    terakhir = 'hebat'; bicara('Hebat sekali! Kamu hebat!');
-  } else if(teks.includes('Coba Lagi') && terakhir !== 'coba'){
-    terakhir = 'coba'; bicara('Yah, coba lagi yuk, kamu pasti bisa!');
-  } else if(teks.includes('Huruf kapital') && terakhir !== 'materi'){
-    // Biar gak ngomong terus-terusan, cuma sekali pas masuk materi
-  }
-});
-obs.observe(document.body, {childList:true, subtree:true});
-// 4. TOMBOL BACA MATERI - kalo pencet tombol materi, dibacain penjelasannya
-document.addEventListener('click', function(e){
-  var teks = (e.target.innerText||'').toLowerCase();
-  if(teks.includes('materi') || teks.includes('belajar')){
-    setTimeout(function(){
-      bicara('Huruf kapital adalah huruf besar. Huruf kapital dipakai di awal kalimat, untuk nama orang, dan nama tempat. Contohnya, Budi pergi ke Jakarta.');
-    }, 500);
-  }
-});
-</script>
-  
-  
-</body>
-</html>
+</script></body></html>
