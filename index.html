@@ -141,9 +141,11 @@ answered=true;
 if(i===questions[current].c){
 points++;
 document.getElementById("feedback").innerText="🌟 HEBAT SEKALI! Jawabanmu benar!";
+  bicara('Hebat sekali! Jawabanmu benar! Kamu hebat!');
 }else{
+  
 document.getElementById("feedback").innerText="💗 Ayo belajar lagi! Belum tepat.";
-}
+  bicara('Yah belum tepat, ayo belajar lagi, kamu pasti bisa!');
 document.getElementById("score").innerText="Skor sementara: "+(points*20);
 setTimeout(()=>{
 current++;
