@@ -2,68 +2,72 @@
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Petualangan Huruf Kapital</title>
 <style>
-body{font-family:Arial,sans-serif;background:#fff0f5;margin:0;text-align:center}
-header{background:#ff69b4;color:white;padding:20px}
-nav button{background:white;border:none;padding:10px 14px;margin:4px;border-radius:20px;font-weight:bold;cursor:pointer}
-nav button.active{background:#ff1493;color:white}
-.container{max-width:700px;margin:20px auto;padding:15px}
+*{box-sizing:border-box}
+body{font-family:'Comic Sans MS',Arial,sans-serif;background:#FFF9C4;margin:0;text-align:center}
+header{background:linear-gradient(90deg,#FF6B9D,#FFA726,#4FC3F7,#66BB6A);color:white;padding:22px 10px;border-bottom:6px solid #FF1493}
+header h1{font-size:28px;text-shadow:2px 2px 0 #E91E63;margin:0}
+header p{font-size:16px;font-weight:bold}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+nav button{border:3px solid white;padding:12px 18px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;background:white;color:#E91E63}
+nav button.active{background:#FF1493;color:white;transform:scale(1.1)}
+.container{max-width:720px;margin:18px auto;padding:12px}
 .page{display:none}.page.show{display:block}
-.card{background:white;padding:20px;border-radius:15px;box-shadow:0 2px 8px #ddd;margin:10px}
-.big{font-size:42px;background:#ffe4e1;padding:15px;border-radius:15px}
-button.aksi{background:#ff1493;color:white;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;cursor:pointer;margin:5px}
-.opsi{display:block;width:100%;padding:12px;margin:6px;border:2px solid #ff69b4;border-radius:12px;background:white;cursor:pointer;font-size:16px}
+.card{background:white;padding:22px;border-radius:25px;box-shadow:0 6px 0 #FFB300;margin:12px;border:3px solid #FFD54F}
+.card h2{color:#E91E63;font-size:26px}
+.card p{font-size:18px;line-height:1.6}
+.aksi{background:#4CAF50;color:white;border:none;padding:15px 26px;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer;box-shadow:0 4px 0 #2E7D32;margin:8px}
+.aksi2{background:#2196F3;color:white;border:none;padding:15px 26px;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer;box-shadow:0 4px 0 #1565C0;margin:8px}
+.hurufBox{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+.huruf{width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;border-radius:15px;color:white;cursor:pointer}
+.contohBox{text-align:left;font-size:18px;background:#E3F2FD;padding:15px;border-radius:15px;border:3px dashed #2196F3}
+.opsi{display:block;width:100%;padding:14px;margin:8px 0;border:3px solid #FF69B4;border-radius:15px;background:#FFF0F5;cursor:pointer;font-size:18px;font-weight:bold}
+.opsi:active{background:#FFD54F}
+.badge{display:inline-block;background:#FFEB3B;padding:6px 14px;border-radius:20px;font-weight:bold;margin:4px}
 </style></head>
 <body>
-<header><h1>🌸 Petualangan di Negeri Huruf Kapital 🌸</h1>
-<p>Belajar huruf kapital sambil bermain!</p>
+<header><h1>🌸✨ Petualangan di Negeri Huruf Kapital ✨🌸</h1><p>🎮 Belajar Sambil Bermain - Untuk Anak Kelas 1 SD 🎮</p>
 <nav>
-<button class="active" onclick="showPage('home',this)">Beranda</button>
-<button onclick="showPage('materi',this)">Materi</button>
-<button onclick="showPage('contoh',this)">Contoh</button>
-<button onclick="showPage('kuis',this)">Kuis</button>
+<button class="active" onclick="showPage('home',this)">🏠 Beranda</button>
+<button onclick="showPage('materi',this)">📚 Materi</button>
+<button onclick="showPage('contoh',this)">💡 Contoh</button>
+<button onclick="showPage('kuis',this)">🎯 Kuis</button>
 </nav></header>
 <div class="container">
-<section id="home" class="page show"><div class="card"><h2>Selamat Datang!</h2><p>Yuk belajar huruf kapital!</p><button class="aksi" onclick="showPage('materi',document.querySelectorAll('nav button')[1])">Ayo Mulai!</button></div></section>
-<section id="materi" class="page"><div class="card"><h2>Materi</h2><p>Huruf kapital dipakai di <b>awal kalimat</b>, <b>nama orang</b>, dan <b>nama tempat</b>.</p><p>Contoh: <b>S</b>aya pergi ke <b>J</b>akarta.</p><div class="big" id="letters"></div><button class="aksi" onclick="showPage('contoh',document.querySelectorAll('nav button')[2])">Lanjut ke Contoh ➡</button></div></section>
-<section id="contoh" class="page"><div class="card"><h2>Contoh</h2><p>❌ ani pergi ke jakarta</p><p>✅ <b>Ani</b> pergi ke <b>Jakarta</b></p><p>❌ saya suka apel</p><p>✅ <b>Saya</b> suka apel</p><button class="aksi" onclick="showPage('kuis',document.querySelectorAll('nav button')[3])">Lanjut ke Kuis ➡</button></div></section>
-<section id="kuis" class="page"><div class="card"><h2>Kuis Seru!</h2><div id="quizArea"></div><p id="feedback"></p></div></section>
+<section id="home" class="page show"><div class="card"><div style="font-size:70px">🎉📖✏️</div><h2>Halo, Petualang Cilik! 👋</h2><p>Yuk ikut <b>Bobo</b> jalan-jalan ke <b>Negeri Huruf Kapital!</b><br>Kita belajar huruf besar sambil main!</p><div><span class="badge">🔤 Huruf Besar</span><span class="badge">🏙️ Nama Tempat</span><span class="badge">👧 Nama Orang</span></div><br><button class="aksi" onclick="showPage('materi',document.querySelectorAll('nav button')[1])">🚀 Ayo Mulai! 🚀</button></div></section>
+<section id="materi" class="page"><div class="card"><h2>📚 Materi Seru!</h2><p>Huruf Kapital = <b>Huruf BESAR</b></p><p>🎯 Dipakai untuk:</p><p>1️⃣ <b>Awal Kalimat</b> - <b>S</b>aya makan.<br>2️⃣ <b>Nama Orang</b> - <b>A</b>ni, <b>B</b>udi<br>3️⃣ <b>Nama Tempat</b> - <b>J</b>akarta, <b>S</b>urabaya</p><div class="hurufBox" id="letters"></div><p>Pencet hurufnya, nanti ada suaranya! 🔊</p><button class="aksi2" onclick="showPage('contoh',document.querySelectorAll('nav button')[2])">Lanjut ke Contoh ➡</button></div></section>
+<section id="contoh" class="page"><div class="card"><h2>💡 Contoh Yuk!</h2><div class="contohBox"><p>❌ ani pergi ke jakarta</p><p>✅ <b>Ani</b> pergi ke <b>Jakarta</b></p><hr><p>❌ saya suka apel</p><p>✅ <b>Saya</b> suka apel</p><hr><p>❌ budi main bola</p><p>✅ <b>Budi</b> main bola</p></div><br><button class="aksi" onclick="showPage('kuis',document.querySelectorAll('nav button')[3])">Lanjut ke Kuis 🎯</button></div></section>
+<section id="kuis" class="page"><div class="card"><h2>🎯 Kuis Seru!</h2><div id="quizArea"></div><p id="feedback" style="font-size:20px;font-weight:bold;color:#E91E63"></p></div></section>
 </div>
 <script>
 const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-document.getElementById("letters").innerHTML=alphabet.split("").join(" ");
+const colors=["#FF5252","#FF9800","#FFC107","#4CAF50","#2196F3","#9C27B0","#E91E63"];
+document.getElementById("letters").innerHTML=alphabet.split("").map(function(l,i){return '<div class="huruf" style="background:'+colors[i%colors.length]+'" onclick="bicara(\''+l+'\')">'+l+'</div>'}).join("");
 function showPage(id,btn){
 document.querySelectorAll(".page").forEach(function(p){p.style.display="none";p.classList.remove("show");});
-var el=document.getElementById(id);
-if(el){el.style.display="block";el.classList.add("show");}
+var el=document.getElementById(id);if(el){el.style.display="block";el.classList.add("show");}
 document.querySelectorAll("nav button").forEach(function(b){b.classList.remove("active");});
-if(btn){btn.classList.add("active");}
-window.scrollTo(0,0);
+if(btn){btn.classList.add("active");}window.scrollTo(0,0);
 }
 function bicara(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="id-ID";speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const questions=[
-{q:"Huruf kapital dipakai di ... kalimat.",a:["awal","tengah","akhir"],c:0},
-{q:"Penulisan nama orang yang benar?",a:["ani","Ani","ANI"],c:1},
-{q:"Penulisan yang benar?",a:["saya pergi.","Saya pergi.","saya Pergi."],c:1},
-{q:"Huruf kapital dari b adalah?",a:["d","B","p"],c:1},
-{q:"Penulisan nama tempat yang benar?",a:["jakarta","JAKARTA","Jakarta"],c:2}
+{q:"Huruf kapital dipakai di ... kalimat.",a:["🌟 awal","tengah","akhir"],c:0},
+{q:"Penulisan nama orang yang benar?",a:["ani","🌟 Ani","ANI"],c:1},
+{q:"Penulisan yang benar?",a:["saya pergi.","🌟 Saya pergi.","saya Pergi."],c:1},
+{q:"Huruf kapital dari b adalah?",a:["d","🌟 B","p"],c:1},
+{q:"Penulisan nama tempat yang benar?",a:["jakarta","JAKARTA","🌟 Jakarta"],c:2}
 ];
 let current=0,score=0;
 function tampilkanSoal(){
-if(current>=questions.length){document.getElementById("quizArea").innerHTML="<h3>Selesai! Nilai kamu: "+score+" / "+questions.length+" 🎉</h3><button class='aksi' onclick='ulangi()'>Ulangi Kuis</button>";return;}
-let q=questions[current];
-let h="<h3>Pertanyaan "+(current+1)+"</h3><p>"+q.q+"</p>";
+if(current>=questions.length){document.getElementById("quizArea").innerHTML="<h3>🎉 Selesai! Nilai kamu: "+score+" / "+questions.length+"</h3><p>Hebat banget!</p><button class='aksi' onclick='ulangi()'>🔄 Ulangi Kuis</button>";return;}
+let q=questions[current];let h="<h3>Pertanyaan "+(current+1)+" / "+questions.length+"</h3><p>"+q.q+"</p>";
 q.a.forEach(function(opt,i){h+="<button class='opsi' onclick='jawab("+i+")'>"+opt+"</button>";});
-document.getElementById("quizArea").innerHTML=h;
-document.getElementById("feedback").innerText="";
+document.getElementById("quizArea").innerHTML=h;document.getElementById("feedback").innerText="";
 }
 function jawab(i){
-if(i===questions[current].c){score++;document.getElementById("feedback").innerText="🎉 HEBAT SEKALI!";bicara("Hebat sekali!");}else{document.getElementById("feedback").innerText="Yuk coba lagi, semangat!";bicara("Yuk coba lagi");}
+if(i===questions[current].c){score++;document.getElementById("feedback").innerText="🎉 HEBAT SEKALI!";bicara("Hebat sekali!");}else{document.getElementById("feedback").innerText="💪 Yuk coba lagi, semangat!";bicara("Yuk coba lagi");}
 current++;setTimeout(tampilkanSoal,1000);
 }
 function ulangi(){current=0;score=0;tampilkanSoal();}
 tampilkanSoal();
-document.addEventListener("click",function(e){
-let b=e.target.closest("button");
-if(b&&b.innerText){bicara(b.innerText);}
-});
+document.addEventListener("click",function(e){let b=e.target.closest("button");if(b&&b.innerText&&!b.classList.contains("opsi")&&!b.classList.contains("huruf")){bicara(b.innerText);}});
 </script></body></html>
