@@ -164,22 +164,58 @@ renderQuiz();
 }
 renderQuiz();
 </script>
-  <script>
+<script>
 function bicara(teks){
+  if(!teks) return;
   try{
     var u = new SpeechSynthesisUtterance(teks);
     u.lang = 'id-ID';
-    u.rate = 0.9;
+    u.rate = 0.95;
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }catch(e){}
 }
+// 1. SUARA PEMBUKA - pas pertama kali klik apa aja, langsung ngomong
+var sudahBuka = false;
+document.addEventListener('click', function(){
+  if(!sudahBuka){
+    sudahBuka = true;
+    bicara('Selamat datang di Petualangan Huruf Kapital! Yuk belajar huruf kapital dengan seru!');
+  }
+}, {once:false});
+// 2. SUARA HURUF - cuma kalo pencet huruf / jawaban
 document.addEventListener('click', function(e){
-  var teks = (e.target.innerText || '').trim();
-  if(!teks) teks = (e.target.closest('div')?.innerText || '').trim();
-  teks = teks.split('\n')[0].trim();
-  if(teks && teks.length < 30) bicara(teks);
+  if(e.target.closest('h1,h2,h3,header')) return;
+  var b = e.target.closest('button, .huruf, .card, .jawaban, .opsi');
+  if(b){
+    var t = (b.innerText||'').trim().split('\n')[0];
+    if(t && t.length < 30) bicara(t);
+  }
 });
+// 3. SUARA MATERI & KUIS - kalo ada tulisan baru muncul, langsung dibacain
+var terakhir = '';
+var obs = new MutationObserver(function(){
+  var teks = document.body.innerText || '';
+  // Cari kalimat penting yang baru muncul
+  if(teks.includes('Hebat Sekali') && terakhir !== 'hebat'){
+    terakhir = 'hebat'; bicara('Hebat sekali! Kamu hebat!');
+  } else if(teks.includes('Coba Lagi') && terakhir !== 'coba'){
+    terakhir = 'coba'; bicara('Yah, coba lagi yuk, kamu pasti bisa!');
+  } else if(teks.includes('Huruf kapital') && terakhir !== 'materi'){
+    // Biar gak ngomong terus-terusan, cuma sekali pas masuk materi
+  }
+});
+obs.observe(document.body, {childList:true, subtree:true});
+// 4. TOMBOL BACA MATERI - kalo pencet tombol materi, dibacain penjelasannya
+document.addEventListener('click', function(e){
+  var teks = (e.target.innerText||'').toLowerCase();
+  if(teks.includes('materi') || teks.includes('belajar')){
+    setTimeout(function(){
+      bicara('Huruf kapital adalah huruf besar. Huruf kapital dipakai di awal kalimat, untuk nama orang, dan nama tempat. Contohnya, Budi pergi ke Jakarta.');
+    }, 500);
+  }
+});
+</script>
   
   </script>
 </body>
