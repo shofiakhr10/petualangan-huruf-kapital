@@ -164,5 +164,24 @@ renderQuiz();
 }
 renderQuiz();
 </script>
+  <script>
+function bicara(teks){
+  try{
+    var u = new SpeechSynthesisUtterance(teks);
+    u.lang = 'id-ID';
+    u.rate = 0.9;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('button, .huruf, .card, [onclick]');
+  if(b){
+    var teks = b.innerText || b.textContent || 'A';
+    teks = teks.trim().split('\n')[0];
+    if(teks) bicara(teks);
+  }
+});
+  </script>
 </body>
 </html>
