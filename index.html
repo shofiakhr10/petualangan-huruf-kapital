@@ -105,10 +105,12 @@ document.getElementById("letters").innerHTML=alphabet.split("").map((l,i)=>
 ).join("");
 
 function showPage(id,btn){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));
-document.getElementById(id).classList.add("show");
+document.querySelectorAll(".page").forEach(p=>{p.style.display="none";});
+var el=document.getElementById(id);
+if(el){el.style.display="block";}
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-if(btn)btn.classList.add("active");
+if(btn){btn.classList.add("active");}
+window.scrollTo(0,0);
 }
 
 const questions=[
